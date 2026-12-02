@@ -19,7 +19,7 @@ import {
     QrCode2Rounded,
     LocalShippingRounded,
 } from "@mui/icons-material";
-
+import QrCode2Icon from '@mui/icons-material/QrCode2';
 import {
     useAssignedBillDetails,
     useGetBillingDetails,
@@ -33,6 +33,7 @@ import {
 import InfoCard from "./CollectionComponent/InfoCard";
 import { DELIVERY_STATUS_COLORS, formatAmount, formatDate, formatDateTime } from "../../CommonData/Common";
 import { axioslogin } from "../../Axios/axios";
+import UploadQrcode from "../PatientOrderDetail/DietPayments/UploadQrcode";
 
 const PURPLE = "#7C13EC";
 const FONT = "Bahnschrift";
@@ -269,7 +270,7 @@ const CashCollectionPage = () => {
     const [paymentMethod, setPaymentMethod] = useState("CASH");
     const [cashAmount, setCashAmount] = useState("");
     const [upiTransactionId, setUpiTransactionId] = useState("");
-
+    const [openQrModal, setOpenQrModal] = useState(false);
     const [loading, setLoading] = useState(false);
 
     const bill = useMemo(() => {
@@ -341,11 +342,11 @@ const CashCollectionPage = () => {
     const billAmount = Number(bill?.total_amount || 0);
     const alreadyPaid = Number(bill?.paid_amount || 0);
 
-    const balanceAmount = Number(
+    const balanceAmount = Math.round(Number(
         bill?.balance_amount ?? billAmount - alreadyPaid
-    );
+    ));
 
-    const receivedAmount = Number(cashAmount || 0);
+    const receivedAmount = Math.round(Number(cashAmount || 0));
 
     const changeAmount = Math.max(
         receivedAmount - balanceAmount,
@@ -1164,24 +1165,41 @@ const CashCollectionPage = () => {
                             >
                                 UPI TRANSACTION ID
                             </Typography>
+                            <Box sx={{
+                                display: 'flex',
+                                justifyContent: 'space-between'
+                            }}>
 
-                            <Input
-                                value={upiTransactionId}
-                                onChange={(event) =>
-                                    setUpiTransactionId(
-                                        event.target.value
-                                    )
-                                }
-                                placeholder="Enter transaction reference"
-                                sx={{
-                                    minHeight: 46,
-                                    borderRadius: "11px",
-                                    "--Input-focusedHighlight": PURPLE,
-                                    fontFamily: FONT,
-                                }}
-                            />
+
+                                <Input
+                                    value={upiTransactionId}
+                                    onChange={(event) =>
+                                        setUpiTransactionId(
+                                            event.target.value
+                                        )
+                                    }
+                                    placeholder="Enter transaction reference"
+                                    sx={{
+                                        minHeight: 46,
+                                        borderRadius: "11px",
+                                        "--Input-focusedHighlight": PURPLE,
+                                        fontFamily: FONT,
+                                        width: '80%'
+                                    }}
+                                />
+                                <Button sx={{
+                                    bgcolor: 'rgb(125,45,236)'
+                                }} onClick={() => setOpenQrModal(true)}>
+                                    <QrCode2Icon />
+                                </Button>
+                            </Box>
                         </Box>
                     )}
+
+
+
+
+
                 </InfoCard>
 
                 {/* Collection Summary */}
@@ -1192,6 +1210,7 @@ const CashCollectionPage = () => {
                         border: "1px solid #E3E3DE",
                         borderRadius: "15px",
                         bgcolor: "#FFFFFF",
+                        mb: 2
                     }}
                 >
                     <SummaryRow
@@ -1251,6 +1270,12 @@ const CashCollectionPage = () => {
                 </Box>
 
             </Box>
+
+            <UploadQrcode
+                open={openQrModal}
+                onClose={() => setOpenQrModal(false)}
+                qrImage="/images/upi-qr.png"
+            />
         </Box>
     );
 };

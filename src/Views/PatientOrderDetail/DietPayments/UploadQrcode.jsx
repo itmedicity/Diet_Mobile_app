@@ -7,7 +7,7 @@ import {
     Box,
 } from "@mui/joy";
 import TextComponent from "../../../components/TextComponent";
-import qrcodeimage  from '../../../assets/images/qrcode.png'
+import qrcodeimage from '../../../assets/images/qrcode.jpeg'
 
 
 const UploadQrcode = ({
