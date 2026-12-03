@@ -194,15 +194,69 @@ export const CleanHtmlString = (htmlString) => {
 // };
 
 
+// export const filterFoodsByType = (
+//     foods = [],
+//     selectedFilter = 0,
+//     selectedItemGroup = 0
+// ) => {
+
+//     const normalizedFoods = foods?.map((food) => ({
+//         ...food,
+
+//         // normalize highlight meta
+//         highlight: {
+//             id: food?.highlight_type_id,
+//             name: food?.highlight_name,
+//             icon: food?.highlight_icon,
+//             color: food?.color_code,
+//             title: food?.highlight_title,
+//             description: food?.highlight_description,
+//             code: food?.highlight_code
+//         }
+//     }));
+
+//     // ALL
+//     if (
+//         selectedFilter === 0 ||
+//         selectedFilter === "All" ||
+//         selectedFilter === null ||
+//         selectedFilter === undefined
+//     ) {
+//         return normalizedFoods;
+//     }
+
+//     // FILTER USING HIGHLIGHT TYPE ID
+//     return normalizedFoods?.filter((food) => {
+
+//         // SINGLE OBJECT
+//         if (
+//             Number(food?.highlight?.id) ===
+//             Number(selectedFilter)
+//         ) {
+//             return true;
+//         }
+
+//         // ARRAY SUPPORT
+//         if (Array.isArray(food.highlights)) {
+//             return food.highlights.some(
+//                 (val) =>
+//                     Number(val.highlight_type_id) ===
+//                     Number(selectedFilter)
+//             );
+//         }
+
+//         return false;
+//     });
+// };
+
+
 export const filterFoodsByType = (
     foods = [],
-    selectedFilter = 0
+    selectedFilter = 0,
+    selectedItemGroup = 0
 ) => {
-
-    const normalizedFoods = foods?.map((food) => ({
+    const normalizedFoods = foods.map((food) => ({
         ...food,
-
-        // normalize highlight meta
         highlight: {
             id: food?.highlight_type_id,
             name: food?.highlight_name,
@@ -210,44 +264,31 @@ export const filterFoodsByType = (
             color: food?.color_code,
             title: food?.highlight_title,
             description: food?.highlight_description,
-            code: food?.highlight_code
-        }
+            code: food?.highlight_code,
+        },
     }));
 
-    // ALL
-    if (
-        selectedFilter === 0 ||
-        selectedFilter === "All" ||
-        selectedFilter === null ||
-        selectedFilter === undefined
-    ) {
-        return normalizedFoods;
-    }
+    return normalizedFoods.filter((food) => {
+        // HIGHLIGHT FILTER
+        const matchesHighlight =
+            !selectedFilter ||
+            selectedFilter === "All" ||
+            Number(food?.highlight_type_id) === Number(selectedFilter) ||
+            (Array.isArray(food?.highlights) &&
+                food.highlights.some(
+                    (item) =>
+                        Number(item?.highlight_type_id) ===
+                        Number(selectedFilter)
+                ));
 
-    // FILTER USING HIGHLIGHT TYPE ID
-    return normalizedFoods?.filter((food) => {
+        // FOOD GROUP FILTER
+        const matchesItemGroup =
+            !selectedItemGroup ||
+            Number(food?.item_group_id) === Number(selectedItemGroup);
 
-        // SINGLE OBJECT
-        if (
-            Number(food?.highlight?.id) ===
-            Number(selectedFilter)
-        ) {
-            return true;
-        }
-
-        // ARRAY SUPPORT
-        if (Array.isArray(food.highlights)) {
-            return food.highlights.some(
-                (val) =>
-                    Number(val.highlight_type_id) ===
-                    Number(selectedFilter)
-            );
-        }
-
-        return false;
+        return matchesHighlight && matchesItemGroup;
     });
 };
-
 
 export const buildBystanderCategories = (foods = []) => {
 

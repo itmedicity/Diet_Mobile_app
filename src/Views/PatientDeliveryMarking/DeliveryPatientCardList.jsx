@@ -400,7 +400,7 @@ const DeliveryPatientCardList = ({ filterdData = [],
             await queryClient.invalidateQueries(["ptextraorder", selectedItem?.fb_ipad_slno, 'COMPLETED']);
             setOpenStatusModal(false);
         } catch (error) {
-            console.log(error);
+            console.error(error);
             errorNofity("Something went wrong");
         }
     };

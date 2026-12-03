@@ -7,6 +7,7 @@ import PatientInfoCard from "../../components/PatientInfoCard";
 import TextComponent from "../../components/TextComponent";
 import FoodItemAddCard from "../../components/FoodItemAddCard";
 import SpecialMealSelectScollBox from "../../components/SpecialMealSelectScollBox";
+
 import {
   buildBystanderCategories,
   EmpauthId,
@@ -34,6 +35,8 @@ import DietPlanRemark from "./Component/DietPlanRemark";
 import BystanderItemSearch from "./Component/BystanderItemSearch";
 import PizzaLoader from "../../components/PizzaLoader";
 import DietCollectionAttempt from "./Component/DietCollectionAttempt";
+import { getFoodItemGroupIcon, DEFAULT_FOOD_GROUP_ICON } from "../../CommonData/ItemIcon";
+
 
 const PatientBedDetail = () => {
 
@@ -42,6 +45,7 @@ const PatientBedDetail = () => {
   const { BedName, stationname, template_id, fullDetail } = location.state || {};
   const [selected, setSelected] = useState(null);
   const [selectedFilter, setSelectedFilter] = useState(0);
+  const [selectedItemGroup, setSelectedItemGroup] = useState(0);
   const [activeTab, setActiveTab] = useState(null);
   const [openOrderPanel, setOpenOrderPanel] = useState(false);
   const [showCollectionAttempt, setShowCollectionAttempt] = useState(false);
@@ -65,6 +69,7 @@ const PatientBedDetail = () => {
   } = usePatientPlanFoodDetails(fullDetail?.plan_id);
 
   const { data: DietPlanRemarkDetails = [] } = useDietPlanRemarkDetails(fullDetail?.plan_id);
+
 
   const {
     data: productionDetails = [],
@@ -220,11 +225,9 @@ const PatientBedDetail = () => {
     }));
   };
 
-
   const filteredFoods = useMemo(() => {
-    return filterFoodsByType(ExistFoodDetail, selectedFilter);
-  }, [ExistFoodDetail, selectedFilter]);
-
+    return filterFoodsByType(ExistFoodDetail, selectedFilter, selectedItemGroup);
+  }, [ExistFoodDetail, selectedFilter, selectedItemGroup]);
 
 
   const handleToggleUrgent = (timeId, itemId) => {
@@ -300,7 +303,12 @@ const PatientBedDetail = () => {
                 }}
               />
             ) : (
-              <SpecialMealSelectScollBox selectedFilter={selectedFilter} setSelectedFilter={setSelectedFilter} />
+              <SpecialMealSelectScollBox
+                selectedFilter={selectedFilter}
+                setSelectedFilter={setSelectedFilter}
+                selectedItemGroup={selectedItemGroup}
+                setSelectedItemGroup={setSelectedItemGroup}
+              />
             )}
         </Box>
         {
@@ -311,7 +319,7 @@ const PatientBedDetail = () => {
             justifyContent: "center",
             flexDirection: 'column'
           }}>
-            <DietPlanRemark remark={DietPlanRemarkDetails?.remarks} />
+            <DietPlanRemark details={DietPlanRemarkDetails} />
           </Box>
         }
 
@@ -463,6 +471,8 @@ const PatientBedDetail = () => {
                     const DynamicIcon =
                       IconMap[icon] || CategoryIcon;
 
+
+
                     return (
                       <Box key={category} sx={{ mb: 3 }}>
 
@@ -509,11 +519,17 @@ const PatientBedDetail = () => {
                               (f) => f.item_id === food.item_id
                             );
 
+                          const GroupIcon = food.item_group_id === 0
+                            ? DEFAULT_FOOD_GROUP_ICON
+                            : getFoodItemGroupIcon(food.group_code);
+
+
                           return (
                             <FoodItemAddCard
                               key={food.item_id}
                               foodDetail={food}
                               assignedFood={assignedFood}
+                              GroupIcon={GroupIcon}
                               onClick={() => handleToggleFood(food)}
                               onIncrement={() =>
                                 handleIncrement(timeKey, food.item_id)
