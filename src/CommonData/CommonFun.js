@@ -137,7 +137,7 @@ export const getDietDeliveryTime = async () => {
 
 export const getallNurseStationMaster = async () => {
     try {
-        const res = await axioslogin.get('/feedback/getallnursestation');
+        const res = await axioslogin.get('/dietschedule/getallNursingStaions');
         const { success, data } = res.data;
 
         if (success === 0) {
