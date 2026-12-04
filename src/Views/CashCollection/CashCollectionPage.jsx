@@ -402,9 +402,9 @@ const CashCollectionPage = () => {
                 );
             }
 
-            if (receivedAmount < balanceAmount) {
+            if (receivedAmount < Math.round(balanceAmount)) {
                 return warningNofity(
-                    `Cash received cannot be less than ${formatAmount(balanceAmount)}`
+                    `Cash received cannot be less than ${formatAmount(Math.round(balanceAmount))}`
                 );
             }
         }
@@ -478,19 +478,15 @@ const CashCollectionPage = () => {
                 "No outstanding billing items available"
             );
         }
-
         /* VALIDATE ITEM TOTAL AGAINST BILL BALANCE */
 
-        const itemTotal = Number(
-            paymentsItems
-                .reduce(
-                    (sum, item) => sum + item.paid_amount,
-                    0
-                )
-                .toFixed(2)
+        const itemTotal = Math.round(
+            paymentsItems.reduce(
+                (sum, item) => sum + item.paid_amount,
+                0
+            )
         );
-
-        const paymentAmount = Number(balanceAmount.toFixed(2));
+        const paymentAmount = Math.round(Number(balanceAmount));
 
         if (itemTotal !== paymentAmount) {
             console.error("Collection amount mismatch:", {
@@ -534,11 +530,12 @@ const CashCollectionPage = () => {
                 : null,
 
             received_amount: isCash
-                ? Number(receivedAmount.toFixed(2))
+                ? Math.round(Number(receivedAmount))
                 : null,
 
+
             change_amount: isCash
-                ? Number(changeAmount.toFixed(2))
+                ? Math.round(Number(changeAmount))
                 : null,
 
             change_status:
