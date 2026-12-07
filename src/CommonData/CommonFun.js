@@ -137,7 +137,7 @@ export const getDietDeliveryTime = async () => {
 
 export const getallNurseStationMaster = async () => {
     try {
-        const res = await axioslogin.get('/feedback/getallnursestation');
+        const res = await axioslogin.get('/dietschedule/getallNursingStaions');
         const { success, data } = res.data;
 
         if (success === 0) {
@@ -983,6 +983,36 @@ export const getAttemptFailureDetails = async (patient_id, admission_id) => {
             "Error fetching collection attempt details:",
             error?.message || error
         );
+        return [];
+    }
+};
+
+
+
+export const getAllItemGroupMaster = async () => {
+    try {
+        const res = await axioslogin.get('/itemgrp/getallgroupdtl');
+        const { success, data, message } = res.data;
+
+        if (success === 0) {
+            console.error("Error fetching Item Groups:", message);
+            return [];
+        }
+
+        if (success === 1) {
+            // No results found
+            return [];
+        }
+
+        if (success === 2) {
+            // Data returned successfully
+            return data || [];
+        }
+
+        // Fallback for any unexpected success code
+        return [];
+    } catch (error) {
+        console.error("Error fetching Item Groups:", error);
         return [];
     }
 };

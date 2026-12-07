@@ -62,6 +62,16 @@ const formatDateTime = (value) => {
     });
 };
 
+
+const isActiveCollectionAttempt = (item) => {
+    const status = String(item?.followup_status || "").toUpperCase();
+
+    return (
+        Boolean(item?.collection_attempt_id) &&
+        ["OPEN", "REVISITED"].includes(status)
+    );
+};
+
 const NursingBedList = ({
     beds = [],
     stationname,
@@ -124,9 +134,9 @@ const NursingBedList = ({
     );
 
     const CollectionAttemptDetails = ({ item }) => {
-        const attemptId = item?.collection_attempt_id;
 
-        if (!attemptId) return null;
+
+        if (!isActiveCollectionAttempt(item)) return null;
 
         const status =
             FOLLOWUP_CONFIG[item?.followup_status] || {
@@ -417,6 +427,7 @@ const NursingBedList = ({
                     item?.collection_attempt_id &&
                     item?.followup_status !== "CLOSED" &&
                     item?.followup_status !== "ORDER_PLACED";
+
 
                 return (
                     <Box

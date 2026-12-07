@@ -1,3 +1,4 @@
+
 import React, { memo, useMemo, useState } from "react";
 import { useNursingStationMaster } from "../../CommonData/UseQuery";
 import LoginEmployeeHeader from "../../components/LoginEmployeeHeader";
@@ -7,31 +8,55 @@ import SearchComponent from "../../components/SearchComponent";
 import NursingStationListSkeleton from "../../components/NursingStationListSkeleton";
 
 const Home = () => {
-
-
-
   const [seachVal, setSearchVal] = useState("");
 
-  const { data: NURSING_STATIONS = [], isLoading } = useNursingStationMaster();
+  const {
+    data: NURSING_STATIONS = [],
+    isLoading,
+  } = useNursingStationMaster();
 
   const filteredStations = useMemo(() => {
-    if (!seachVal) return NURSING_STATIONS;
+    const search = seachVal.trim().toLowerCase();
 
-    const search = seachVal.toLowerCase();
+    if (!search) return NURSING_STATIONS;
 
-    return NURSING_STATIONS.filter((station) =>
-      station?.fb_ns_name?.toLowerCase().includes(search)
-    );
+    return NURSING_STATIONS.filter((station) => {
+      // Search nursing station name
+      const stationName =
+        station?.fb_ns_name?.toLowerCase() || "";
+
+      // Parse diet JSON
+      let diets = [];
+
+      try {
+        diets = Array.isArray(station?.diets)
+          ? station.diets
+          : JSON.parse(station?.diets || "[]");
+      } catch (error) {
+        diets = [];
+      }
+
+      // Search diet names
+      const matchesDiet = diets.some((diet) =>
+        diet?.diet_name?.toLowerCase().includes(search)
+      );
+
+      return (
+        stationName.includes(search) ||
+        matchesDiet
+      );
+    });
   }, [seachVal, NURSING_STATIONS]);
-
-
 
   return (
     <Box sx={{ width: "100%" }}>
       <LoginEmployeeHeader />
-      <SearchComponent value={seachVal} onChange={setSearchVal} />
-      {/*  Render Based On Tab */}
-      {/* {activeTab === "home" && ( */}
+
+      <SearchComponent
+        value={seachVal}
+        onChange={setSearchVal}
+      />
+
       <Box
         sx={{
           width: "100%",
@@ -42,14 +67,13 @@ const Home = () => {
           flexDirection: "column",
           pb: 1,
         }}
-      >{isLoading ? (
-        <NursingStationListSkeleton count={6} />
-      ) : (
-        <NursingStationList station={filteredStations} />
-      )}
-        {/* <NursingStationList station={filteredStations} /> */}
+      >
+        {isLoading ? (
+          <NursingStationListSkeleton count={6} />
+        ) : (
+          <NursingStationList station={filteredStations} />
+        )}
       </Box>
-
     </Box>
   );
 };

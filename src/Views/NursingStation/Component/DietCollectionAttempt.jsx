@@ -310,6 +310,9 @@ const DietCollectionAttempt = ({
 
                 onClose();
 
+                await queryClient.invalidateQueries({ queryKey: ["attempt-failure-details", patientId, admissionId] });
+                await queryClient.invalidateQueries({ queryKey: ['patientdietplan', nscode] });
+
             } else {
 
                 warningNofity(
