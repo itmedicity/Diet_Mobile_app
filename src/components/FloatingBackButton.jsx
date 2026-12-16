@@ -9,7 +9,7 @@ const FloatingBackButton = () => {
     const location = useLocation();
 
     // Hide button on login page ("/")
-    if (location.pathname === "/" || location.pathname === "/dashboard") return null;
+    if (location.pathname === "/" || location.pathname === "/select") return null;
 
     return (
         <Box

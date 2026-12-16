@@ -113,7 +113,7 @@ const RoootLayouts = () => {
         };
         localStorage.setItem("app_auth", JSON.stringify(authData));
         setTimeout(() => {
-          navigate("/dashboard", { replace: true });
+          navigate("/select", { replace: true });
         }, 2000);
       } else {
         errorNofity(message);

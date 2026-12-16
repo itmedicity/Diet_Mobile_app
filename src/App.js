@@ -14,6 +14,7 @@ import PizzaLoader from "./components/PizzaLoader";
 
 // Lazy-loaded pages
 const Home = lazy(() => import("./Views/Home/Home"));
+const HomeDashboard = lazy(() => import("./Views/Home/HomeDashboard"));
 const NursingStation = lazy(() => import("./Views/NursingStation/NursingStation"));
 const PatientBedDetail = lazy(() => import("./Views/NursingStation/PatientBedDetail"));
 const DeliveryMarkingContainer = lazy(() => import("./Views/PatientDeliveryMarking/DeliveryMarkingContainer"));
@@ -42,6 +43,10 @@ const routes = createBrowserRouter([
   {
     element: <ProtectedRoute />,
     children: [
+      {
+        path: "/select",
+        element: <HomeDashboard />,
+      },
       {
         path: "/Home",
         element: <Home />,

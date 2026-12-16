@@ -1387,3 +1387,140 @@ export const isValidEmployeeId = (id) => {
 
     return Number.isInteger(employeeId) && employeeId > 0;
 };
+
+export const DEPARTMENTS = [
+    {
+        id: "DIETITIAN",
+        title: "Dietitian",
+        description: "Nutrition and diet management",
+        color: "#16834A",
+        background: "#EAF6EF",
+        path: "/dietitian",
+
+        illustration: (
+            <svg
+                viewBox="0 0 120 100"
+                width="100%"
+                height="100%"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+            >
+                {/* Background */}
+                <circle cx="60" cy="50" r="44" fill="#D1FAE5" />
+
+                {/* Decorative elements */}
+                <circle cx="15" cy="20" r="3" fill="#86CFA4" />
+                <circle cx="104" cy="78" r="4" fill="#86CFA4" />
+
+                {/* Hair behind head */}
+                <path
+                    d="M34 39C30 19 42 12 53 15C68 17 72 31 65 49L62 66H35L34 39Z"
+                    fill="#49352D"
+                />
+
+                {/* Hair bun */}
+                <circle cx="60" cy="17" r="10" fill="#49352D" />
+                <path d="M53 15Q61 7 67 17" stroke="#725143" strokeWidth="2" />
+
+                {/* Neck */}
+                <rect x="43" y="55" width="15" height="14" rx="6" fill="#E9AD85" />
+
+                {/* Face */}
+                <path
+                    d="M35 35C35 23 43 19 51 19C62 19 66 28 65 40L63 51C61 60 54 65 49 65C41 65 35 56 35 47V35Z"
+                    fill="#F4C09B"
+                />
+
+                {/* Hair front */}
+                <path
+                    d="M34 39C32 23 42 13 54 17C64 19 69 29 65 39C61 34 57 29 55 27C49 35 41 36 34 39Z"
+                    fill="#49352D"
+                />
+
+                {/* Face details */}
+                <path d="M40 43H45" stroke="#49352D" strokeWidth="2" strokeLinecap="round" />
+                <path d="M55 43H60" stroke="#49352D" strokeWidth="2" strokeLinecap="round" />
+                <circle cx="43" cy="46" r="1.2" fill="#49352D" />
+                <circle cx="57" cy="46" r="1.2" fill="#49352D" />
+                <path d="M45 54Q50 59 56 54" stroke="#B65F55" strokeWidth="1.8" strokeLinecap="round" />
+
+                {/* Earrings */}
+                <circle cx="35" cy="48" r="2" fill="#D4A017" />
+                <circle cx="65" cy="48" r="2" fill="#D4A017" />
+
+                {/* Body / white coat */}
+                <path
+                    d="M18 96C20 76 31 66 45 64L50 72L56 64C72 66 83 78 86 96H18Z"
+                    fill="#FFFFFF"
+                    stroke="#16834A"
+                    strokeWidth="1.5"
+                />
+
+                {/* Coat collar */}
+                <path d="M40 65L50 78L44 88L34 67Z" fill="#E5F3EA" />
+                <path d="M59 65L50 78L57 88L67 67Z" fill="#E5F3EA" />
+
+                {/* Coat center */}
+                <path d="M50 78V96" stroke="#16834A" strokeWidth="1.5" />
+                <circle cx="53" cy="83" r="1.3" fill="#16834A" />
+                <circle cx="53" cy="89" r="1.3" fill="#16834A" />
+
+                {/* Clipboard */}
+                <rect
+                    x="75"
+                    y="34"
+                    width="30"
+                    height="43"
+                    rx="4"
+                    fill="#FFFFFF"
+                    stroke="#16834A"
+                    strokeWidth="1.5"
+                />
+                <rect x="83" y="30" width="14" height="7" rx="2" fill="#16834A" />
+                <path d="M81 47H99M81 54H96M81 61H99" stroke="#86CFA4" strokeWidth="2" strokeLinecap="round" />
+
+                {/* Small apple */}
+                <path
+                    d="M9 58C2 48 15 42 22 49C29 42 39 48 35 59C31 73 15 76 9 58Z"
+                    fill="#EF4444"
+                />
+                <path d="M22 47Q20 40 26 37" stroke="#166534" strokeWidth="2" />
+                <path d="M23 42Q15 35 13 42Q19 48 23 42Z" fill="#22C55E" />
+            </svg>
+        ),
+
+    },
+    {
+        id: "ROOM_SERVICE",
+        title: "Room Service",
+        description: "Patient meal and service management",
+        color: "#2563A6",
+        background: "#EBF2FA",
+        path: "/dashboard",
+        illustration: (
+            <svg viewBox="0 0 120 100" width="100%" height="100%" fill="none">
+                <circle cx="60" cy="50" r="44" fill="#DBEAFE" />
+
+                {/* Serving bell */}
+                <path d="M72 32C72 24 78 18 85 18C92 18 98 24 98 32" stroke="#2563A6" strokeWidth="3" />
+                <path d="M68 35H102L97 43H73L68 35Z" fill="#3B82F6" />
+                <circle cx="85" cy="47" r="3" fill="#2563A6" />
+
+                {/* Person */}
+                <path d="M13 91C16 70 27 60 43 60C59 60 67 72 69 91" fill="#2563A6" />
+                <path d="M26 38C26 25 34 17 44 17C55 17 61 26 61 38V47C61 59 53 65 44 65C34 65 26 57 26 47V38Z" fill="#F4BE91" />
+                <path d="M25 39C22 21 35 12 48 14C60 17 64 28 60 41L54 32C44 37 34 39 26 44Z" fill="#334155" />
+                <circle cx="36" cy="42" r="1.5" fill="#334155" />
+                <circle cx="50" cy="42" r="1.5" fill="#334155" />
+                <path d="M37 51Q43 56 49 51" stroke="#A85545" strokeWidth="1.5" strokeLinecap="round" />
+
+                {/* Serving plate */}
+                <ellipse cx="80" cy="73" rx="32" ry="9" fill="white" />
+                <ellipse cx="80" cy="71" rx="24" ry="6" fill="#BFDBFE" />
+                <path d="M68 70Q66 60 75 64Q82 55 88 65Q97 62 94 72Z" fill="#F59E0B" />
+                <circle cx="77" cy="65" r="3" fill="#22C55E" />
+                <circle cx="88" cy="68" r="2.5" fill="#EF4444" />
+            </svg>
+        ),
+    },
+];
