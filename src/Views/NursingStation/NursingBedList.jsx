@@ -15,6 +15,7 @@ import AccessTimeRoundedIcon from "@mui/icons-material/AccessTimeRounded";
 import PersonOutlineRoundedIcon from "@mui/icons-material/PersonOutlineRounded";
 import { PatientstatusConfig } from "../../CommonData/Common";
 import { infoNofity } from "../Constant/Constant";
+import NoPatientsFound from "../../components/NoPatientsFound";
 
 const FOLLOWUP_CONFIG = {
     OPEN: {
@@ -345,60 +346,9 @@ const NursingBedList = ({
     };
 
     if (!beds?.length) {
-        return (
-            <Box
-                sx={{
-                    minHeight: "40vh",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    flexDirection: "column",
-                    gap: 1
-                }}
-            >
-                <Box
-                    sx={{
-                        width: 65,
-                        height: 65,
-                        borderRadius: "18px",
-                        bgcolor: "#f7edfa",
-                        display: "grid",
-                        placeItems: "center"
-                    }}
-                >
-                    <BedIcon sx={{ fontSize: 34, color: "#9b1ea9" }} />
-                </Box>
+        return <NoPatientsFound onRefresh={Refech} />;
+    };
 
-                <TextComponent
-                    value="No Patients Found"
-                    size={15}
-                    weight={800}
-                    color="#49314e"
-                />
-
-                <TextComponent
-                    value="No patients assigned to this nursing station."
-                    size={11}
-                    color="#89818e"
-                />
-
-                <Button
-                    size="sm"
-                    variant="soft"
-                    color="primary"
-                    startDecorator={<RefreshIcon />}
-                    onClick={Refech}
-                    sx={{
-                        mt: 1,
-                        borderRadius: "9px",
-                        fontWeight: 700
-                    }}
-                >
-                    Refresh
-                </Button>
-            </Box>
-        );
-    }
 
     return (
         <Box

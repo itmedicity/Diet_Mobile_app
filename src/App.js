@@ -33,6 +33,20 @@ const AssignedCashDetails = lazy(() => import("./Views/CashCollection/AssignedCa
 const CashCollectionPage = lazy(() => import("./Views/CashCollection/CashCollectionPage"));
 const BatchCreationPage = lazy(() => import("./Views/BatchDetails/BatchCreationPage"));
 
+
+const DieticainHomePage = lazy(() => import("./Views/Dietecians/DieticainHomePage"));
+const DieticanPatientList = lazy(() => import("./Views/Dietecians/DieticanPatientList"));
+const DieticainPateintDetails = lazy(() => import("./Views/Dietecians/DieticainPateintDetails"));
+
+
+const GeneralNutritionAssessment = lazy(() => import("./Views/Dietecians/forms/GeneralNutritionAssessment"));
+const OBGNutritionAssessment = lazy(() => import("./Views/Dietecians/forms/OBGNutritionAssessment"));
+const PatientEducationForm = lazy(() => import("./Views/Dietecians/forms/PatientEducationForm"));
+const PediatricNutritionAssessment = lazy(() => import("./Views/Dietecians/forms/PediatricNutritionAssessment"));
+
+
+
+
 const routes = createBrowserRouter([
   {
     path: "/",
@@ -59,6 +73,38 @@ const routes = createBrowserRouter([
         path: "/batch",
         element: <BatchCreationPage />,
       },
+      {
+        path: "/dietitian",
+        element: <DieticainHomePage />,
+      },
+      {
+        path: "/dietitian/patientlist",
+        element: <DieticanPatientList />,
+      },
+      {
+        path: "/dietitian/details",
+        element: <DieticainPateintDetails />,
+      },
+
+
+      {
+        path: "/dietitian/general",
+        element: <GeneralNutritionAssessment />,
+      },
+      {
+        path: "/dietitian/obj",
+        element: <OBGNutritionAssessment />,
+      },
+
+      {
+        path: "/dietitian/pef",
+        element: <PatientEducationForm />,
+      },
+      {
+        path: "/dietitian/pediatric",
+        element: <PediatricNutritionAssessment />,
+      },
+
 
       {
         path: "/dashboard",

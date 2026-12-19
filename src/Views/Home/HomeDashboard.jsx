@@ -1,5 +1,5 @@
 
-import React, { memo, useMemo } from "react";
+import React, { memo, useMemo, useCallback } from "react";
 
 import {
     Box,
@@ -11,27 +11,29 @@ import {
     Chip,
     Avatar,
     IconButton,
+    Tooltip,
 } from "@mui/material";
 
 import {
-    ArrowForwardRounded,
     WavingHandRounded,
     BusinessRounded,
-    // AccountCircleRounded,
     BadgeRounded,
     GridViewRounded,
-    EastRounded,
     NotificationsNoneRounded,
     DashboardRounded,
     WorkspacesRounded,
+    LogoutRounded,
 } from "@mui/icons-material";
 
 import { useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
+
 
 import { DEPARTMENTS } from "../../CommonData/Common";
 import { useLoggedInEmployeeDetails } from "../../CommonData/UseQuery";
 import { EmpauthId } from "../Constant/Constant";
 import DepartmentGrid from "./DepartmentGrid";
+import { axioslogin } from "../../Axios/axios";
 
 
 const HomeDashboard = () => {
@@ -71,6 +73,70 @@ const HomeDashboard = () => {
         .toUpperCase();
 
 
+    // LOGOUT FUNCTION
+    const handleLogout = useCallback(async () => {
+
+        try {
+
+            const userSlno = localStorage.getItem("app_auth");
+
+            if (!userSlno) {
+                toast.error("User authentication not found");
+                return;
+            }
+
+            const authData = JSON.parse(userSlno);
+            const userId = atob(authData?.authNo || "");
+
+            if (!userId) {
+                toast.error("Invalid user authentication");
+                return;
+            }
+
+            const res = await axioslogin.get(`/user/logout/${userId}`);
+
+            if (res) {
+
+                localStorage.removeItem("app_auth");
+
+                toast.success(
+                    "You have been successfully logged out",
+                    {
+                        position: "top-center",
+                        autoClose: 3000,
+                        hideProgressBar: false,
+                        closeOnClick: true,
+                        pauseOnHover: true,
+                        draggable: true,
+                        theme: "light",
+                    }
+                );
+
+                setTimeout(() => {
+                    navigate("/");
+                }, 1000);
+
+            }
+
+        } catch (error) {
+
+            console.error("Logout failed:", error);
+
+            toast.error(
+                error?.response?.data?.message ||
+                "Unable to logout. Please try again.",
+                {
+                    position: "top-center",
+                    autoClose: 3000,
+                    theme: "light",
+                }
+            );
+
+        }
+
+    }, [navigate]);
+
+
     const handleDepartmentNavigation = (department) => {
         if (department?.path) {
             navigate(department.path);
@@ -85,7 +151,6 @@ const HomeDashboard = () => {
                 minHeight: "100vh",
                 overflowX: "hidden",
                 background: "#F3F5FA",
-                // pb: { xs: 3, md: 4 },
             }}
         >
 
@@ -101,7 +166,7 @@ const HomeDashboard = () => {
                     background: `
                         radial-gradient(circle at 85% 15%, rgba(222, 89, 243, 0.45), transparent 35%),
                         radial-gradient(circle at 10% 80%, rgba(252, 70, 252, 0.35), transparent 40%),
-                        linear-gradient(120deg, #632f6eff 0%, #9d50c3ff 55%, #e4a3e5ff 100%)
+                        linear-gradient(120deg, #632f6e 0%, #9d50c3 55%, #e4a3e5 100%)
                     `,
                     borderRadius: {
                         xs: "0 0 30px 30px",
@@ -178,20 +243,24 @@ const HomeDashboard = () => {
                     </Stack>
 
 
+                    {/* HEADER ACTIONS */}
+
                     <Stack direction="row" alignItems="center" spacing={1}>
 
-                        <IconButton
-                            sx={{
-                                color: "#FFFFFF",
-                                background: "rgba(255,255,255,0.12)",
-                                border: "1px solid rgba(255,255,255,0.18)",
-                                "&:hover": {
-                                    background: "rgba(255,255,255,0.2)",
-                                },
-                            }}
-                        >
-                            <NotificationsNoneRounded />
-                        </IconButton>
+                        <Tooltip title="Notifications">
+                            <IconButton
+                                sx={{
+                                    color: "#FFFFFF",
+                                    background: "rgba(255,255,255,0.12)",
+                                    border: "1px solid rgba(255,255,255,0.18)",
+                                    "&:hover": {
+                                        background: "rgba(255,255,255,0.2)",
+                                    },
+                                }}
+                            >
+                                <NotificationsNoneRounded />
+                            </IconButton>
+                        </Tooltip>
 
                         <Avatar
                             sx={{
@@ -206,6 +275,32 @@ const HomeDashboard = () => {
                         >
                             {employeeInitials || "EM"}
                         </Avatar>
+
+                        {/* LOGOUT BUTTON */}
+
+                        <Tooltip title="Logout">
+                            <IconButton
+                                onClick={handleLogout}
+                                aria-label="Logout"
+                                sx={{
+                                    width: 38,
+                                    height: 38,
+                                    color: "#FFFFFF",
+                                    background: "rgba(255,255,255,0.12)",
+                                    border: "1px solid rgba(255,255,255,0.22)",
+                                    transition: "all 0.25s ease",
+
+                                    "&:hover": {
+                                        background: "#FFFFFF",
+                                        color: "#D94C65",
+                                        transform: "translateY(-2px)",
+                                        boxShadow: "0 5px 15px rgba(0,0,0,0.15)",
+                                    },
+                                }}
+                            >
+                                <LogoutRounded fontSize="small" />
+                            </IconButton>
+                        </Tooltip>
 
                     </Stack>
 
@@ -268,6 +363,19 @@ const HomeDashboard = () => {
                             sx={{
                                 color: "#FFD77B",
                                 fontSize: { xs: 25, md: 31 },
+                                display: "inline-block",
+                                transformOrigin: "70% 70%",
+                                animation: "wave 1.8s ease-in-out infinite",
+                                "@keyframes wave": {
+                                    "0%": { transform: "rotate(0deg)" },
+                                    "10%": { transform: "rotate(14deg)" },
+                                    "20%": { transform: "rotate(-8deg)" },
+                                    "30%": { transform: "rotate(14deg)" },
+                                    "40%": { transform: "rotate(-4deg)" },
+                                    "50%": { transform: "rotate(10deg)" },
+                                    "60%": { transform: "rotate(0deg)" },
+                                    "100%": { transform: "rotate(0deg)" },
+                                },
                             }}
                         />
 
@@ -289,7 +397,7 @@ const HomeDashboard = () => {
                 </Box>
 
 
-                {/* EMPLOYEE PROFILE GLASS CARD */}
+                {/* EMPLOYEE PROFILE CARD */}
 
                 <Card
                     elevation={0}
@@ -350,7 +458,7 @@ const HomeDashboard = () => {
 
                             <Typography
                                 sx={{
-                                    fontSize: 11,
+                                    fontSize: 9,
                                     color: "#748197",
                                     mt: 0.3,
                                 }}
@@ -416,7 +524,7 @@ const HomeDashboard = () => {
                                 <Typography
                                     sx={{
                                         color: "#34425A",
-                                        fontSize: 11,
+                                        fontSize: 9,
                                         fontWeight: 800,
                                     }}
                                     noWrap
@@ -455,7 +563,7 @@ const HomeDashboard = () => {
                                 <Typography
                                     sx={{
                                         color: "#34425A",
-                                        fontSize: 11,
+                                        fontSize: 9,
                                         fontWeight: 800,
                                     }}
                                     noWrap
@@ -551,6 +659,7 @@ const HomeDashboard = () => {
                     sx={{
                         mt: 4,
                         pt: 2,
+                        pb: 2,
                         borderTop: "1px solid #E1E5EE",
                     }}
                 >

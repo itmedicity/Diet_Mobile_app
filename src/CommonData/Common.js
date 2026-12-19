@@ -7,7 +7,13 @@ import {
     MdPersonOff,
     MdPersonAddAlt
 } from "react-icons/md";
-
+import {
+    ClipboardList,
+    Activity,
+    HeartPulse,
+    UserRound,
+    ChevronRight,
+} from "lucide-react";
 
 
 export const Data = {
@@ -1328,6 +1334,37 @@ export const DELIVERY_STATUS_COLORS = {
     },
 };
 
+export const assessmentTypes = [
+    {
+        id: "NUTRITION (GENERAL)",
+        title: "NUTRITION (GENERAL)",
+        description: "Evaluate the patient's nutritional status, dietary habits, and overall health to develop an appropriate nutrition care plan.",
+        icon: ClipboardList,
+        goto: '/dietitian/general'
+    },
+    {
+        id: "NUTRITION (PEDIATRICS)",
+        title: "NUTRITION (PEDIATRICS)",
+        description: "Monitor the child's nutritional progress, growth patterns, dietary intake, and response to nutrition interventions.",
+        icon: Activity,
+        goto: '/dietitian/pediatric'
+    },
+    {
+        id: "NUTRITION (OBG)",
+        title: "NUTRITION (OBG)",
+        description: "Assess maternal nutritional requirements, dietary habits, and health status to support maternal and fetal well-being.",
+        icon: HeartPulse,
+        goto: '/dietitian/obj'
+    },
+    {
+        id: "DIETITIAN",
+        title: "DIETITIAN",
+        description: "Record nutrition counselling, dietary recommendations, and health education provided to patients and their family members.",
+        icon: UserRound,
+        goto: '/dietitian/pef'
+    },
+];
+
 
 export const formatDate = (value) => {
     if (!value) return "-";
@@ -1388,6 +1425,50 @@ export const isValidEmployeeId = (id) => {
     return Number.isInteger(employeeId) && employeeId > 0;
 };
 
+
+
+const DIETITIAN_CSS = `
+.dt-apple, .dt-board, .dt-eye, .dt-dot { transform-box: fill-box; transform-origin: center; }
+.dt-apple { animation: dt-bob 2.4s ease-in-out infinite; }
+.dt-board { animation: dt-float 3.2s ease-in-out infinite; }
+.dt-line  { stroke-dasharray: 100; animation: dt-write 4s ease-in-out infinite; }
+.dt-eye   { animation: dt-blink 4s infinite; }
+.dt-dot   { animation: dt-pulse 2s ease-in-out infinite; }
+@keyframes dt-bob   { 50% { transform: translateY(-4px) rotate(-8deg); } }
+@keyframes dt-float { 50% { transform: translateY(-3px) rotate(2deg); } }
+@keyframes dt-write { 0% { stroke-dashoffset: 100; } 45%, 100% { stroke-dashoffset: 0; } }
+@keyframes dt-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
+@keyframes dt-pulse { 50% { transform: scale(1.6); opacity: 0.5; } }
+@media (prefers-reduced-motion: reduce) {
+  .dt-apple, .dt-board, .dt-line, .dt-eye, .dt-dot { animation: none; }
+}
+`;
+
+const ROOM_SERVICE_CSS = `
+.rs-bell, .rs-food, .rs-eye { transform-box: fill-box; }
+.rs-bell  { transform-origin: 50% 0%; animation: rs-ring 3s ease-in-out infinite; }
+.rs-food  { transform-origin: 50% 100%; animation: rs-bounce 2s ease-in-out infinite; }
+.rs-eye   { transform-origin: center; animation: rs-blink 4.5s infinite; }
+.rs-steam { opacity: 0; animation: rs-steam 2.4s ease-out infinite; }
+@keyframes rs-ring {
+  0%, 50%, 100% { transform: rotate(0); }
+  10% { transform: rotate(10deg); }
+  20% { transform: rotate(-9deg); }
+  30% { transform: rotate(6deg); }
+  40% { transform: rotate(-3deg); }
+}
+@keyframes rs-bounce { 50% { transform: scale(1.04, 1.1); } }
+@keyframes rs-blink  { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
+@keyframes rs-steam {
+  0% { transform: translateY(3px); opacity: 0; }
+  40% { opacity: 0.8; }
+  100% { transform: translateY(-8px); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rs-bell, .rs-food, .rs-eye, .rs-steam { animation: none; }
+}
+`;
+
 export const DEPARTMENTS = [
     {
         id: "DIETITIAN",
@@ -1405,18 +1486,17 @@ export const DEPARTMENTS = [
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
             >
+                <style>{DIETITIAN_CSS}</style>
+
                 {/* Background */}
                 <circle cx="60" cy="50" r="44" fill="#D1FAE5" />
 
                 {/* Decorative elements */}
-                <circle cx="15" cy="20" r="3" fill="#86CFA4" />
-                <circle cx="104" cy="78" r="4" fill="#86CFA4" />
+                <circle className="dt-dot" cx="15" cy="20" r="3" fill="#86CFA4" />
+                <circle className="dt-dot" style={{ animationDelay: "1s" }} cx="104" cy="78" r="4" fill="#86CFA4" />
 
                 {/* Hair behind head */}
-                <path
-                    d="M34 39C30 19 42 12 53 15C68 17 72 31 65 49L62 66H35L34 39Z"
-                    fill="#49352D"
-                />
+                <path d="M34 39C30 19 42 12 53 15C68 17 72 31 65 49L62 66H35L34 39Z" fill="#49352D" />
 
                 {/* Hair bun */}
                 <circle cx="60" cy="17" r="10" fill="#49352D" />
@@ -1426,22 +1506,16 @@ export const DEPARTMENTS = [
                 <rect x="43" y="55" width="15" height="14" rx="6" fill="#E9AD85" />
 
                 {/* Face */}
-                <path
-                    d="M35 35C35 23 43 19 51 19C62 19 66 28 65 40L63 51C61 60 54 65 49 65C41 65 35 56 35 47V35Z"
-                    fill="#F4C09B"
-                />
+                <path d="M35 35C35 23 43 19 51 19C62 19 66 28 65 40L63 51C61 60 54 65 49 65C41 65 35 56 35 47V35Z" fill="#F4C09B" />
 
                 {/* Hair front */}
-                <path
-                    d="M34 39C32 23 42 13 54 17C64 19 69 29 65 39C61 34 57 29 55 27C49 35 41 36 34 39Z"
-                    fill="#49352D"
-                />
+                <path d="M34 39C32 23 42 13 54 17C64 19 69 29 65 39C61 34 57 29 55 27C49 35 41 36 34 39Z" fill="#49352D" />
 
                 {/* Face details */}
                 <path d="M40 43H45" stroke="#49352D" strokeWidth="2" strokeLinecap="round" />
                 <path d="M55 43H60" stroke="#49352D" strokeWidth="2" strokeLinecap="round" />
-                <circle cx="43" cy="46" r="1.2" fill="#49352D" />
-                <circle cx="57" cy="46" r="1.2" fill="#49352D" />
+                <circle className="dt-eye" cx="43" cy="46" r="1.2" fill="#49352D" />
+                <circle className="dt-eye" cx="57" cy="46" r="1.2" fill="#49352D" />
                 <path d="M45 54Q50 59 56 54" stroke="#B65F55" strokeWidth="1.8" strokeLinecap="round" />
 
                 {/* Earrings */}
@@ -1449,12 +1523,7 @@ export const DEPARTMENTS = [
                 <circle cx="65" cy="48" r="2" fill="#D4A017" />
 
                 {/* Body / white coat */}
-                <path
-                    d="M18 96C20 76 31 66 45 64L50 72L56 64C72 66 83 78 86 96H18Z"
-                    fill="#FFFFFF"
-                    stroke="#16834A"
-                    strokeWidth="1.5"
-                />
+                <path d="M18 96C20 76 31 66 45 64L50 72L56 64C72 66 83 78 86 96H18Z" fill="#FFFFFF" stroke="#16834A" strokeWidth="1.5" />
 
                 {/* Coat collar */}
                 <path d="M40 65L50 78L44 88L34 67Z" fill="#E5F3EA" />
@@ -1466,29 +1535,31 @@ export const DEPARTMENTS = [
                 <circle cx="53" cy="89" r="1.3" fill="#16834A" />
 
                 {/* Clipboard */}
-                <rect
-                    x="75"
-                    y="34"
-                    width="30"
-                    height="43"
-                    rx="4"
-                    fill="#FFFFFF"
-                    stroke="#16834A"
-                    strokeWidth="1.5"
-                />
-                <rect x="83" y="30" width="14" height="7" rx="2" fill="#16834A" />
-                <path d="M81 47H99M81 54H96M81 61H99" stroke="#86CFA4" strokeWidth="2" strokeLinecap="round" />
+                <g className="dt-board">
+                    <rect x="75" y="34" width="30" height="43" rx="4" fill="#FFFFFF" stroke="#16834A" strokeWidth="1.5" />
+                    <rect x="83" y="30" width="14" height="7" rx="2" fill="#16834A" />
+                    {["M81 47H99", "M81 54H96", "M81 61H99"].map((d, i) => (
+                        <path
+                            key={d}
+                            className="dt-line"
+                            style={{ animationDelay: `${i * 0.3}s` }}
+                            pathLength="100"
+                            d={d}
+                            stroke="#86CFA4"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                        />
+                    ))}
+                </g>
 
                 {/* Small apple */}
-                <path
-                    d="M9 58C2 48 15 42 22 49C29 42 39 48 35 59C31 73 15 76 9 58Z"
-                    fill="#EF4444"
-                />
-                <path d="M22 47Q20 40 26 37" stroke="#166534" strokeWidth="2" />
-                <path d="M23 42Q15 35 13 42Q19 48 23 42Z" fill="#22C55E" />
+                <g className="dt-apple">
+                    <path d="M9 58C2 48 15 42 22 49C29 42 39 48 35 59C31 73 15 76 9 58Z" fill="#EF4444" />
+                    <path d="M22 47Q20 40 26 37" stroke="#166534" strokeWidth="2" />
+                    <path d="M23 42Q15 35 13 42Q19 48 23 42Z" fill="#22C55E" />
+                </g>
             </svg>
         ),
-
     },
     {
         id: "ROOM_SERVICE",
@@ -1499,27 +1570,46 @@ export const DEPARTMENTS = [
         path: "/dashboard",
         illustration: (
             <svg viewBox="0 0 120 100" width="100%" height="100%" fill="none">
+                <style>{ROOM_SERVICE_CSS}</style>
+
                 <circle cx="60" cy="50" r="44" fill="#DBEAFE" />
 
                 {/* Serving bell */}
-                <path d="M72 32C72 24 78 18 85 18C92 18 98 24 98 32" stroke="#2563A6" strokeWidth="3" />
-                <path d="M68 35H102L97 43H73L68 35Z" fill="#3B82F6" />
-                <circle cx="85" cy="47" r="3" fill="#2563A6" />
+                <g className="rs-bell">
+                    <path d="M72 32C72 24 78 18 85 18C92 18 98 24 98 32" stroke="#2563A6" strokeWidth="3" />
+                    <path d="M68 35H102L97 43H73L68 35Z" fill="#3B82F6" />
+                    <circle cx="85" cy="47" r="3" fill="#2563A6" />
+                </g>
 
                 {/* Person */}
                 <path d="M13 91C16 70 27 60 43 60C59 60 67 72 69 91" fill="#2563A6" />
                 <path d="M26 38C26 25 34 17 44 17C55 17 61 26 61 38V47C61 59 53 65 44 65C34 65 26 57 26 47V38Z" fill="#F4BE91" />
                 <path d="M25 39C22 21 35 12 48 14C60 17 64 28 60 41L54 32C44 37 34 39 26 44Z" fill="#334155" />
-                <circle cx="36" cy="42" r="1.5" fill="#334155" />
-                <circle cx="50" cy="42" r="1.5" fill="#334155" />
+                <circle className="rs-eye" cx="36" cy="42" r="1.5" fill="#334155" />
+                <circle className="rs-eye" cx="50" cy="42" r="1.5" fill="#334155" />
                 <path d="M37 51Q43 56 49 51" stroke="#A85545" strokeWidth="1.5" strokeLinecap="round" />
 
                 {/* Serving plate */}
                 <ellipse cx="80" cy="73" rx="32" ry="9" fill="white" />
                 <ellipse cx="80" cy="71" rx="24" ry="6" fill="#BFDBFE" />
-                <path d="M68 70Q66 60 75 64Q82 55 88 65Q97 62 94 72Z" fill="#F59E0B" />
-                <circle cx="77" cy="65" r="3" fill="#22C55E" />
-                <circle cx="88" cy="68" r="2.5" fill="#EF4444" />
+                <g className="rs-food">
+                    <path d="M68 70Q66 60 75 64Q82 55 88 65Q97 62 94 72Z" fill="#F59E0B" />
+                    <circle cx="77" cy="65" r="3" fill="#22C55E" />
+                    <circle cx="88" cy="68" r="2.5" fill="#EF4444" />
+                </g>
+
+                {/* Steam */}
+                {["M74 58q-3-3 0-6t0-6", "M83 55q-3-3 0-6t0-6", "M92 58q-3-3 0-6t0-6"].map((d, i) => (
+                    <path
+                        key={d}
+                        className="rs-steam"
+                        style={{ animationDelay: `${i * 0.6}s` }}
+                        d={d}
+                        stroke="#60A5FA"
+                        strokeWidth="1.5"
+                        strokeLinecap="round"
+                    />
+                ))}
             </svg>
         ),
     },

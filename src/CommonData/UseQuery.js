@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { DietFoodFetching, DietItemType, getAllDietDeliveryDetail, GetAllDietRoomCategoryDetail, getAllDietTime, getAllEmployeeDeliveryDetail, getAllEmployyeName, getAllHighlightTypes, getAllItemDeliveryStatus, getAllItemGroupMaster, getallNurseStationBedDetail, getallNurseStationMaster, getAllOrderItemDetails, getAllOrderPartyType, getAllPatientDietPlan, getAllPatientExtraOrdres, getAllPatientOrderDetail, GetAllRoomTypeDetail, getAllTemplateFoodDetail, getAssignedBillDetails, getAssingItemStatusDetail, getAttemptFailureDetails, getBillingItemDetails, getBystanderBillingDetails, getCustomerPreviousOrder, getDeliveryBillDetails, getDietDeliveryTime, getDietName, getFoodandBeverage, getFullDetailofItem, getItemFileDetails, getLoggedEmpDetail, getPatienPlanFoodDetail, getPatientDietRemarkDetails, getPaymentHistoryBillDetail, getPaymentHistoryDetails, getPaymentMode, getPaymentReturnDetails, getPaymentSummary, getProformaDetails, getReturnLogDetails, ProductionBatchDetailst } from "./CommonFun";
+import { DietFoodFetching, DietItemType, getAllDietDeliveryDetail, GetAllDietRoomCategoryDetail, getAllDietTime, getAllEmployeeDeliveryDetail, getAllEmployyeName, getAllHighlightTypes, getAllItemDeliveryStatus, getAllItemGroupMaster, getallNurseStationBedDetail, getallNurseStationMaster, getAllOrderItemDetails, getAllOrderPartyType, getAllPateintDietMaster, getAllPatientDietPlan, getAllPatientExtraOrdres, getAllPatientOrderDetail, GetAllRoomTypeDetail, getAllTemplateFoodDetail, getAssignedBillDetails, getAssingItemStatusDetail, getAttemptFailureDetails, getBillingItemDetails, getBystanderBillingDetails, getCustomerPreviousOrder, getDeliveryBillDetails, getDietDeliveryTime, getDietName, getFoodandBeverage, getFullDetailofItem, getItemFileDetails, getLoggedEmpDetail, getPatienPlanFoodDetail, getPatientDietRemarkDetails, getPaymentHistoryBillDetail, getPaymentHistoryDetails, getPaymentMode, getPaymentReturnDetails, getPaymentSummary, getProformaDetails, getReturnLogDetails, ProductionBatchDetailst } from "./CommonFun";
 
 
 export const UseFoodDetail = () => {
@@ -437,6 +437,17 @@ export const useLoggedInEmployeeDetails = (id) => {
     });
 };
 
+
+
+export const useAllPatientDietMaster = () => {
+    return useQuery({
+        queryKey: ['ptdiet'],
+        queryFn: getAllPateintDietMaster,
+        staleTime: Infinity,
+        defaultValue: []
+
+    });
+};
 //   export  const { data: getlogempdetail } = useQuery({
 //         queryKey: ['loggedempdetail', id],
 //         queryFn: () => getLoggedEmpDetail(id),

@@ -1016,3 +1016,26 @@ export const getAllItemGroupMaster = async () => {
         return [];
     }
 };
+export const getAllPateintDietMaster = async () => {
+    try {
+        const res = await axioslogin.get('/dietmaster/patient/getallpatientdiet');
+        const { success, data, message } = res.data;
+        if (success === 0) {
+            console.error("Error Fetching Diet Speciality:", message);
+            return [];
+        }
+        if (success === 1) {
+            return [];
+        }
+
+        if (success === 2) {
+            return data || [];
+        }
+
+        // Fallback for any unexpected success code
+        return [];
+    } catch (error) {
+        console.error("Error fetching Diet Speciality:", error);
+        return [];
+    }
+};
